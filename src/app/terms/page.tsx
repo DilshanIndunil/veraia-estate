@@ -32,6 +32,10 @@ const TERMS_SECTIONS = [
     title: "During your stay",
     body: "Veraia is conceived as a serene hillside sanctuary. We gently ask all guests to preserve quiet courtyard acoustics after 10:00 PM and keep drone photography strictly off estate grounds to honour every guest’s privacy.",
   },
+  {
+    title: "Liability",
+    body: "While we take every reasonable care to safeguard guests and personal belongings across the estate, Veraia Estate cannot assume liability for unattended valuables outside in-suite safes or unforeseen weather disruptions to third-party aviation transfers.",
+  },
 ] as const;
 
 export default function TermsPage() {

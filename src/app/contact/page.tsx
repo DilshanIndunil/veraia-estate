@@ -31,20 +31,21 @@ export default async function ContactPage({
   );
 
   return (
-    <div className="bg-[var(--limestone)]">
+    <div className="bg-[var(--white)]">
       <PageHero
         number="01"
         eyebrowWord="Contact &"
-        eyebrowItalic="Reservations"
+        eyebrowItalic="Booking"
+        pageLabel="Contact"
         titlePlain="Your Stay"
         titleItalic="Begins Here"
         description="Share your preferred dates, suite, or occasion below — our estate host in the Kandy Highlands responds personally to every enquiry within one working day."
-        image="/images/hero-estate.jpg"
-        imageAlt="Veraia hilltop limestone pavilion overlooking misty Kandy hills"
+        image="/images/courtyard-about.jpg"
+        imageAlt="Sunlit limestone courtyard entrance at Veraia Estate in Kandy Highlands"
       />
 
-      {/* SEC 02 — GET IN TOUCH + STAY ENQUIRY FORM */}
-      <section className="py-24 md:py-32 bg-[var(--limestone)]">
+      {/* SEC 02 — GET IN TOUCH + EDITORIAL ALABASTER FORM PANEL (Pure White Page Bg) */}
+      <section className="py-24 md:py-32 bg-[var(--white)]">
         <div className="container-veraia">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <Reveal y={30} className="lg:col-span-5 space-y-8">
@@ -59,22 +60,22 @@ export default async function ContactPage({
               <div className="divide-y divide-[var(--line-dark)] border-y border-[var(--line-dark)] text-[14px]">
                 <div className="py-5">
                   <p className="type-caps text-[var(--taupe)]">Estate Address</p>
-                  <p className="mt-1.5 text-[var(--ink)]">{BRAND.address}</p>
+                  <p className="mt-1.5 text-[16px] text-[var(--ink)]">{BRAND.address}</p>
                 </div>
                 <div className="py-5">
-                  <p className="type-caps text-[var(--taupe)]">Reservations Email</p>
+                  <p className="type-caps text-[var(--taupe)]">Email</p>
                   <a
-                    href={`mailto:${BRAND.reservationsEmail}`}
-                    className="mt-1.5 inline-block text-[var(--ink)] hover:text-[var(--taupe)] transition-colors"
+                    href={`mailto:${BRAND.email}`}
+                    className="mt-1.5 inline-block text-[16px] text-[var(--ink)] hover:text-[var(--taupe)] transition-colors"
                   >
-                    {BRAND.reservationsEmail}
+                    {BRAND.email}
                   </a>
                 </div>
                 <div className="py-5">
                   <p className="type-caps text-[var(--taupe)]">Direct Telephone</p>
                   <a
                     href={BRAND.phoneHref}
-                    className="mt-1.5 inline-block text-[var(--ink)] hover:text-[var(--taupe)] transition-colors"
+                    className="mt-1.5 inline-block text-[16px] text-[var(--ink)] hover:text-[var(--taupe)] transition-colors"
                   >
                     {BRAND.phone}
                   </a>
@@ -86,19 +87,22 @@ export default async function ContactPage({
                   label="Message on WhatsApp"
                   href={whatsappHref}
                   external
-                  variant="dark"
-                />
-                <VeraiaButton
-                  label="Open in Maps"
-                  href={BRAND.mapsUrl}
-                  external
                   variant="outline-dark"
+                />
+              </div>
+
+              {/* Left Portrait Architectural Detail Photo (Exact Avenelle /contact Rhythm) */}
+              <div className="pt-2 aspect-[4/4.6] max-w-[300px] overflow-hidden bg-[var(--sand)]">
+                <img
+                  src="/images/suite-terrace.jpg"
+                  alt="Shaded stone terrace pergola at Veraia Estate"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               </div>
             </Reveal>
 
             <Reveal y={30} delay={120} className="lg:col-span-7">
-              <h3 className="mb-6 type-h3">Begin Your Stay</h3>
               <StayEnquiryForm defaultOption={params.stay} />
             </Reveal>
           </div>
@@ -106,7 +110,7 @@ export default async function ContactPage({
       </section>
 
       {/* SEC 03 — BEFORE YOU ARRIVE */}
-      <section className="py-20 md:py-24 bg-[var(--sand)] border-y border-[var(--line-dark)]">
+      <section className="py-20 md:py-24 bg-[var(--limestone)] border-y border-[var(--line-dark)]">
         <div className="container-veraia max-w-[1000px]">
           <Reveal y={28}>
             <SectionEyebrow number="03" word="Before You" italic="Arrive" />
@@ -127,8 +131,8 @@ export default async function ContactPage({
         </div>
       </section>
 
-      {/* SEC 04 — FIND US IN KANDY HIGHLANDS (Embedded Google Maps) */}
-      <section className="py-20 md:py-24 bg-[var(--limestone)]">
+      {/* SEC 04 — FIND US IN KANDY HIGHLANDS */}
+      <section className="py-20 md:py-24 bg-[var(--white)]">
         <div className="container-veraia">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <Reveal y={28}>

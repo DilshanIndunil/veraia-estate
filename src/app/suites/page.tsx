@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import React from "react";
+import { Eye, Maximize2, Users } from "lucide-react";
 import { STAY_INCLUSIONS, SUITES_FAQS, VERAIA_SUITES } from "@/data/accommodations";
 import { PageHero } from "@/components/PageHero";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
-import { VeraiaButton } from "@/components/VeraiaButton";
+import { VeraiaArrowLink } from "@/components/VeraiaButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ClosingBanner } from "@/components/ClosingBanner";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -14,24 +15,24 @@ export const metadata: Metadata = {
     "Explore six serene hilltop suites at Veraia Estate in Kandy Highlands — from The Garden Suite to our 135 m² two-bedroom Veraia Residence.",
 };
 
+/** Exact Avenelle /suites Pure White 2-Column Editorial Card Grid */
 export default function SuitesPage() {
   return (
-    <div className="bg-[var(--limestone)]">
+    <div className="bg-[var(--white)]">
       <PageHero
         number="01"
         eyebrowWord="The"
         eyebrowItalic="Suites"
-        titlePlain="Suites of"
-        titleItalic="Quiet Comfort"
+        pageLabel="Suites"
+        titlePlain="Suites of Quiet"
+        titleItalic="Comfort"
         description="Six generous hillside sanctuaries designed for long mornings, private stone terraces, and unbroken views over misty Kandy tea ridges."
         image="/images/suite-tea-ridge.jpg"
         imageAlt="The Tea Ridge Suite overlooking misty emerald Kandy Highlands hills"
-        primaryCta={{ label: "Plan Your Stay", href: "/contact" }}
-        secondaryCta={{ label: "Explore Rooms", href: "/rooms" }}
       />
 
-      {/* SEC 02 — SPACE TO LINGER (6 Editorial Suites) */}
-      <section className="py-24 md:py-32 bg-[var(--limestone)]">
+      {/* SEC 02 — SPACE TO LINGER (Pure White 2-Column Editorial Grid Matching Avenelle /suites) */}
+      <section className="py-24 md:py-32 bg-[var(--white)]">
         <div className="container-veraia">
           <Reveal y={30} className="max-w-[700px]">
             <SectionEyebrow number="02" word="Space to" italic="Linger" />
@@ -41,67 +42,51 @@ export default function SuitesPage() {
             </h2>
           </Reveal>
 
-          <div className="mt-14 divide-y divide-[var(--line-dark)] border-y border-[var(--line-dark)]">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
             {VERAIA_SUITES.map((suite, idx) => (
-              <Reveal key={suite.id} y={32} delay={(idx % 2) * 80}>
-                <article className="group py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                  <div className="lg:col-span-6 aspect-[4/3] w-full overflow-hidden bg-[var(--sand)]">
-                    <img
-                      src={suite.image}
-                      alt={suite.name}
-                      className="veraia-zoom-104 h-full w-full object-cover"
-                      loading="lazy"
-                    />
+              <Reveal key={suite.id} y={32} delay={(idx % 2) * 80} className="h-full">
+                <article className="group h-full flex flex-col justify-between gap-6">
+                  <div className="space-y-5">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--sand)]">
+                      <img
+                        src={suite.image}
+                        alt={suite.name}
+                        className="veraia-zoom-104 h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                      <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[rgba(20,20,22,0.42)] backdrop-blur-[12px] px-3.5 py-1.5 text-[12px] text-white">
+                        <Eye className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{suite.view}</span>
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-start gap-2.5">
+                        <span className="text-[12px] text-[var(--taupe)] pt-1">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="type-h3 !text-[28px] sm:!text-[34px]">{suite.name}</h3>
+                      </div>
+                      <p className="type-body pl-6">{suite.description}</p>
+                    </div>
                   </div>
 
-                  <div className="lg:col-span-6 space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] uppercase tracking-[0.05em] text-[var(--taupe)]">
-                      <span>{suite.subtitle}</span>
-                      <span className="text-[var(--ink)]">From {suite.rate}</span>
+                  <div className="pt-4 border-t border-[var(--line-dark)] flex flex-wrap items-center justify-between gap-4 text-[13px] text-[var(--taupe)]">
+                    <div className="flex items-center gap-5">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{suite.area}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Users className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{suite.guests}</span>
+                      </span>
                     </div>
 
-                    <h3 className="type-h3 !text-[30px] sm:!text-[38px]">{suite.name}</h3>
-                    <p className="text-[15px] leading-[1.68] text-[var(--taupe)]">
-                      {suite.description}
-                    </p>
-
-                    <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-[var(--line-dark)] text-[13px]">
-                      <div>
-                        <dt className="text-[var(--taupe)]">Area</dt>
-                        <dd className="mt-0.5 text-[var(--ink)]">{suite.area}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[var(--taupe)]">View</dt>
-                        <dd className="mt-0.5 text-[var(--ink)]">{suite.view}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[var(--taupe)]">Bed</dt>
-                        <dd className="mt-0.5 text-[var(--ink)]">{suite.bed}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[var(--taupe)]">Guests</dt>
-                        <dd className="mt-0.5 text-[var(--ink)]">{suite.guests}</dd>
-                      </div>
-                    </dl>
-
-                    <div className="flex flex-wrap gap-2">
-                      {suite.highlights.map((h) => (
-                        <span
-                          key={h}
-                          className="rounded-full bg-[var(--sand)] px-3.5 py-1.5 text-[12px] text-[var(--ink)]"
-                        >
-                          {h}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-2">
-                      <VeraiaButton
-                        label="Enquire for This Suite"
-                        href={`/contact?stay=${encodeURIComponent(`${suite.name} (${suite.rate})`)}`}
-                        variant="dark"
-                      />
-                    </div>
+                    <VeraiaArrowLink
+                      label="Enquire"
+                      href={`/contact?stay=${encodeURIComponent(`${suite.name} (${suite.rate})`)}`}
+                    />
                   </div>
                 </article>
               </Reveal>
@@ -111,7 +96,7 @@ export default function SuitesPage() {
       </section>
 
       {/* SEC 03 — EVERY STAY INCLUDES */}
-      <section className="py-24 md:py-28 bg-[var(--sand)] border-y border-[var(--line-dark)]">
+      <section className="py-24 md:py-28 bg-[var(--limestone)] border-y border-[var(--line-dark)]">
         <div className="container-veraia">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <Reveal y={30} className="lg:col-span-5">
@@ -139,7 +124,7 @@ export default function SuitesPage() {
       </section>
 
       {/* SEC 04 — EVERYTHING YOU NEED TO KNOW */}
-      <section className="py-24 md:py-28 bg-[var(--limestone)]">
+      <section className="py-24 md:py-28 bg-[var(--white)]">
         <div className="container-veraia max-w-[960px]">
           <Reveal y={30} className="mb-12">
             <SectionEyebrow number="04" word="Stay" italic="Questions" />
@@ -155,8 +140,9 @@ export default function SuitesPage() {
         eyebrowNumber="05"
         eyebrowWord="Your Suite"
         eyebrowItalic="Awaits"
-        titlePlain="Your Suite Awaits,"
-        titleItalic="Quietly."
+        titleLine1="Your Suite Awaits,"
+        titleLine2Plain=""
+        titleLine2Italic="Quietly."
       />
     </div>
   );

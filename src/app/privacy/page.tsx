@@ -30,7 +30,11 @@ const POLICY_SECTIONS = [
   },
   {
     title: "Your rights",
-    body: `You may request access to, correction of, or removal of your personal correspondence at any time by writing to ${BRAND.email}.`,
+    body: "You may request access to, correction of, or removal of your personal correspondence at any time without delay.",
+  },
+  {
+    title: "Contact",
+    body: `Questions about how Veraia Estate safeguards guest privacy may be addressed directly to ${BRAND.email} or ${BRAND.phone}.`,
   },
 ] as const;
 

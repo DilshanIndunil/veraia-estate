@@ -21,29 +21,43 @@ const DARK_HERO_ROUTES = new Set([
   "/contact",
 ]);
 
+/** Exact Avenelle Headroom Floating Glass Pill Navbar (hides smoothly on scroll down, reappears on scroll up) */
 export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const prevPathRef = useRef(pathname);
+  const lastScrollY = useRef(0);
 
-  // Automatic dark-ink adaptation for light-background routes (/privacy, /terms, /journal/[slug], and 404s)
   const isLightTop = !DARK_HERO_ROUTES.has(pathname);
+  // Light-ink pills on dark heroes & scroll-up glass pills; dark-ink solid pills ONLY at top of light pages (/privacy, /terms, /journal/[slug], 404)
+  const useLightTopSolid = !menuOpen && isLightTop && !scrolled;
 
-  const useSolidMode = !menuOpen && (isLightTop || scrolled);
-
-  // Instant top reset on SPA navigation (preserves native F5 scroll restoration)
   useLayoutEffect(() => {
     const changed = prevPathRef.current !== pathname;
     prevPathRef.current = pathname;
     setMenuOpen(false);
+    setHidden(false);
+    lastScrollY.current = 0;
     if (changed && typeof window !== "undefined" && !window.location.hash) {
       window.scrollTo(0, 0);
     }
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 420);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 80);
+      if (y <= 80) {
+        setHidden(false);
+      } else if (y > lastScrollY.current + 8) {
+        setHidden(true);
+      } else if (y < lastScrollY.current - 6) {
+        setHidden(false);
+      }
+      lastScrollY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -66,22 +80,26 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hidden && !menuOpen ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+        }`}
+      >
         <div className="container-veraia py-5 flex items-center justify-between gap-4">
-          {/* Left Wordmark Pill / Clean Logotype */}
+          {/* Left Wordmark Smoked-Glass Capsule */}
           <Link
             href="/"
             aria-label={`${BRAND.name} home`}
             className={`pointer-events-auto inline-flex items-center rounded-full px-4 h-[38px] transition-colors duration-300 ${
-              useSolidMode
-                ? "bg-[rgba(246,243,239,0.88)] border border-[rgba(27,27,30,0.12)] backdrop-blur-[14px]"
-                : "bg-[rgba(20,20,22,0.26)] border border-[rgba(255,255,255,0.2)] backdrop-blur-[14px]"
+              useLightTopSolid
+                ? "bg-[rgba(246,243,239,0.92)] border border-[rgba(27,27,30,0.14)] backdrop-blur-[14px]"
+                : "bg-[rgba(20,20,22,0.42)] border border-[rgba(255,255,255,0.22)] backdrop-blur-[14px]"
             }`}
           >
-            <VeraiaWordmark light={!useSolidMode} className="text-[19px] tracking-[-0.04em]" />
+            <VeraiaWordmark light={!useLightTopSolid} className="text-[19px] tracking-[-0.04em]" />
           </Link>
 
-          {/* Center Individual Frosted Glass Nav Pills (Exact Avenelle Signature) */}
+          {/* Center 7 Individual Dark Frosted Glass Nav Pills (Exact Avenelle Signature) */}
           <nav
             aria-label="Primary navigation"
             className="hidden xl:flex items-center gap-1.5 pointer-events-auto"
@@ -95,7 +113,11 @@ export function Navbar() {
                   data-active={active ? "true" : "false"}
                   aria-current={active ? "page" : undefined}
                   className={`veraia-nav-pill ${
-                    useSolidMode ? "veraia-nav-pill--solid" : ""
+                    useLightTopSolid
+                      ? "veraia-nav-pill--solid"
+                      : scrolled
+                        ? "!bg-[rgba(20,20,22,0.52)] !border-[rgba(255,255,255,0.22)]"
+                        : ""
                   }`}
                 >
                   {item.label}
@@ -110,9 +132,9 @@ export function Navbar() {
               <VeraiaButton
                 label="Plan Your Stay"
                 href="/contact"
-                variant={useSolidMode ? "dark" : "glass"}
+                variant={useLightTopSolid ? "dark" : "glass"}
                 className={`!py-[11px] !px-[18px] !text-[12px] ${
-                  useSolidMode ? "!border-white/20" : ""
+                  scrolled && !useLightTopSolid ? "!bg-[rgba(20,20,22,0.52)]" : ""
                 }`}
               />
             </div>
@@ -125,9 +147,9 @@ export function Navbar() {
               className={`xl:hidden inline-flex items-center justify-center gap-2 h-[38px] px-4 rounded-full text-[12px] uppercase tracking-[0.04em] cursor-pointer transition-colors duration-300 ${
                 menuOpen
                   ? "bg-[var(--white)] text-[var(--ink)] border border-[var(--white)]"
-                  : useSolidMode
-                    ? "bg-[rgba(246,243,239,0.9)] text-[var(--ink)] border border-[rgba(27,27,30,0.14)] backdrop-blur-[14px]"
-                    : "bg-[rgba(20,20,22,0.3)] text-[var(--white)] border border-[rgba(255,255,255,0.22)] backdrop-blur-[14px]"
+                  : useLightTopSolid
+                    ? "bg-[rgba(246,243,239,0.92)] text-[var(--ink)] border border-[rgba(27,27,30,0.14)] backdrop-blur-[14px]"
+                    : "bg-[rgba(20,20,22,0.44)] text-[var(--white)] border border-[rgba(255,255,255,0.22)] backdrop-blur-[14px]"
               }`}
             >
               <span>{menuOpen ? "Close" : "Menu"}</span>
@@ -173,7 +195,9 @@ export function Navbar() {
         <div className="pt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="text-[13px] text-[var(--taupe-light)] space-y-1">
             <p>{BRAND.address}</p>
-            <p>{BRAND.phone} · {BRAND.email}</p>
+            <p>
+              {BRAND.phone} · {BRAND.email}
+            </p>
           </div>
           <VeraiaButton
             label="Plan Your Stay"

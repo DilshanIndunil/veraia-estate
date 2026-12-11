@@ -17,6 +17,7 @@ const ALL_STAYS = [
   "Private Gathering / Full Estate Buyout",
 ];
 
+/** Exact Avenelle /contact Borderless Soft Alabaster Panel + Editorial Underline Inputs */
 export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
   const today = useMemo(() => new Date(), []);
   const [checkIn, setCheckIn] = useState(() => addDays(today, 21));
@@ -48,11 +49,14 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
     setSubmitted(true);
   };
 
+  const underlineField =
+    "w-full bg-transparent border-0 border-b border-[rgba(27,27,30,0.2)] rounded-none px-0 py-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--taupe-light)] focus:outline-none focus:border-[var(--ink)] transition-colors duration-250";
+
   if (submitted) {
     return (
       <div
         ref={confirmRef}
-        className="bg-[var(--sand)] border border-[var(--line-dark)] p-8 sm:p-11 space-y-6"
+        className="bg-[var(--limestone)] p-8 sm:p-12 space-y-6"
       >
         <p className="type-caps text-[var(--taupe)]">Enquiry Received</p>
         <h3 className="type-h3">
@@ -85,11 +89,20 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[var(--sand)] border border-[var(--line-dark)] p-7 sm:p-10 space-y-6"
+      className="bg-[var(--limestone)] p-8 sm:p-12 space-y-7"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="space-y-1.5">
+        <h3 className="type-h3 !text-[28px] sm:!text-[34px]">
+          Begin Your <span className="font-serif-italic">Stay</span>
+        </h3>
+        <p className="text-[14px] text-[var(--taupe)]">
+          Every enquiry is answered personally by our Kandy Highlands desk within one day.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="veraia-checkin" className="block mb-2 type-caps text-[var(--ink)]">
+          <label htmlFor="veraia-checkin" className="block type-caps text-[var(--taupe)]">
             Arrival
           </label>
           <input
@@ -102,11 +115,11 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
               setCheckIn(v);
               if (v >= checkOut) setCheckOut(addDays(new Date(v), 1));
             }}
-            className="field-veraia"
+            className={underlineField}
           />
         </div>
         <div>
-          <label htmlFor="veraia-checkout" className="block mb-2 type-caps text-[var(--ink)]">
+          <label htmlFor="veraia-checkout" className="block type-caps text-[var(--taupe)]">
             Departure
           </label>
           <input
@@ -116,21 +129,21 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
             min={addDays(new Date(checkIn), 1)}
             value={checkOut}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="field-veraia"
+            className={underlineField}
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="veraia-suite" className="block mb-2 type-caps text-[var(--ink)]">
+          <label htmlFor="veraia-suite" className="block type-caps text-[var(--taupe)]">
             Suite, Room or Occasion
           </label>
           <select
             id="veraia-suite"
             value={accommodation}
             onChange={(e) => setAccommodation(e.target.value)}
-            className="field-veraia"
+            className={underlineField}
           >
             {ALL_STAYS.map((opt) => (
               <option key={opt} value={opt}>
@@ -140,14 +153,14 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
           </select>
         </div>
         <div>
-          <label htmlFor="veraia-guests" className="block mb-2 type-caps text-[var(--ink)]">
+          <label htmlFor="veraia-guests" className="block type-caps text-[var(--taupe)]">
             Guests
           </label>
           <select
             id="veraia-guests"
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="field-veraia"
+            className={underlineField}
           >
             <option value="1 Guest">1 Guest</option>
             <option value="2 Guests">2 Guests</option>
@@ -158,9 +171,9 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="veraia-name" className="block mb-2 type-caps text-[var(--ink)]">
+          <label htmlFor="veraia-name" className="block type-caps text-[var(--taupe)]">
             Full Name
           </label>
           <input
@@ -171,11 +184,11 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
             placeholder="Your full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="field-veraia"
+            className={underlineField}
           />
         </div>
         <div>
-          <label htmlFor="veraia-email" className="block mb-2 type-caps text-[var(--ink)]">
+          <label htmlFor="veraia-email" className="block type-caps text-[var(--taupe)]">
             Email Address
           </label>
           <input
@@ -186,13 +199,13 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="field-veraia"
+            className={underlineField}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="veraia-phone" className="block mb-2 type-caps text-[var(--ink)]">
+        <label htmlFor="veraia-phone" className="block type-caps text-[var(--taupe)]">
           Telephone / WhatsApp (Optional)
         </label>
         <input
@@ -202,25 +215,26 @@ export function StayEnquiryForm({ defaultOption }: { defaultOption?: string }) {
           placeholder="+94 77 000 0000"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="field-veraia"
+          className={underlineField}
         />
       </div>
 
       <div>
-        <label htmlFor="veraia-notes" className="block mb-2 type-caps text-[var(--ink)]">
+        <label htmlFor="veraia-notes" className="block type-caps text-[var(--taupe)]">
           Notes for Our Estate Host
         </label>
         <textarea
           id="veraia-notes"
+          rows={3}
           placeholder="Colombo transfer, dietary preferences, thermal ritual booking, or celebration notes"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="field-veraia"
+          className={`${underlineField} resize-y`}
         />
       </div>
 
-      <div className="pt-2">
-        <VeraiaButton type="submit" label="Begin Your Stay" variant="dark" />
+      <div className="pt-3">
+        <VeraiaButton type="submit" label="Send Enquiry" variant="dark" className="w-full" />
       </div>
     </form>
   );

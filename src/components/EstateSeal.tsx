@@ -1,9 +1,9 @@
 import React, { useId } from "react";
 import { BRAND } from "@/data/brand";
 
-/** Verbatim Avenelle Rotating Circular Estate Seal (Seal.M73cDSXo.mjs — 22s linear rotation) */
+/** Verbatim Avenelle Rotating Circular Estate Seal (zero clipped text, crisp inner ring) */
 export function EstateSeal({
-  size = 116,
+  size = 114,
   color = "#1b1b1e",
   text = BRAND.sealText,
   glyph = BRAND.sealGlyph,
@@ -28,15 +28,15 @@ export function EstateSeal({
           <defs>
             <path
               id={pathId}
-              d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+              d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"
             />
           </defs>
           <text
             fill={color}
             style={{
               fontFamily: "var(--font-sans)",
-              fontSize: 7.4,
-              letterSpacing: 2.1,
+              fontSize: 6.2,
+              letterSpacing: 1.65,
               textTransform: "uppercase",
             }}
           >
@@ -50,8 +50,8 @@ export function EstateSeal({
             r="27"
             fill="none"
             stroke={color}
-            strokeOpacity="0.25"
-            strokeWidth="0.6"
+            strokeOpacity="0.32"
+            strokeWidth="0.75"
           />
         </svg>
       </div>

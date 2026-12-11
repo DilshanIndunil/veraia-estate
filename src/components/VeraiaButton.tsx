@@ -79,12 +79,14 @@ export function VeraiaArrowLink({
   href,
   light = false,
   external = false,
+  underlined = false,
   className = "",
 }: {
   label: string;
   href: string;
   light?: boolean;
   external?: boolean;
+  underlined?: boolean;
   className?: string;
 }) {
   const cls = `veraia-arrow-link ${
@@ -93,7 +95,15 @@ export function VeraiaArrowLink({
 
   const content = (
     <>
-      <span>{label}</span>
+      <span
+        className={
+          underlined
+            ? `border-b pb-0.5 ${light ? "border-white/75" : "border-[var(--ink)]"}`
+            : ""
+        }
+      >
+        {label}
+      </span>
       <ArrowUpRight className="veraia-arrow-link-icon" strokeWidth={1.5} aria-hidden="true" />
     </>
   );

@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { GUEST_REVIEWS } from "@/data/brand";
 import { SectionEyebrow } from "./SectionEyebrow";
 
-/** Exact Avenelle Section 04 Guest Words (3-column asymmetric split on #f6f3ef Warm Limestone) */
+/** Exact Avenelle Section 04 Guest Words (matched 54px 4.9 / 5, geometric quote SVG, italic split, circular avatar) */
 export function GuestWords() {
   const [index, setIndex] = useState(0);
   const current = GUEST_REVIEWS[index];
@@ -18,13 +18,13 @@ export function GuestWords() {
     <section className="py-24 md:py-32 bg-[var(--limestone)] border-y border-[var(--line-dark)]">
       <div className="container-veraia">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Rail (~24%): Eyebrow + 4.9 / 5 Rating */}
-          <div className="lg:col-span-3 space-y-8">
+          {/* Left Rail (~24%): Eyebrow + Matched 54px 4.9 / 5 Rating */}
+          <div className="lg:col-span-3 space-y-10">
             <SectionEyebrow number="04" word="Guest" italic="Words" />
             <div>
-              <p className="text-[48px] sm:text-[58px] font-normal leading-none tracking-[-0.04em] text-[var(--ink)]">
+              <p className="text-[48px] sm:text-[56px] font-normal leading-none tracking-[-0.04em] text-[var(--ink)]">
                 <span className="font-serif-italic">4.9</span>{" "}
-                <span className="text-[24px] text-[var(--taupe)]">/ 5</span>
+                <span>/ 5</span>
               </p>
               <p className="mt-3 text-[13px] leading-[1.55] text-[var(--taupe)] max-w-[220px]">
                 Average rating from more than 600 guest reviews
@@ -32,17 +32,28 @@ export function GuestWords() {
             </div>
           </div>
 
-          {/* Center Column (~50%): Pull Quote + Supporting Paragraph + Switcher */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-8">
-            <div className="space-y-5">
-              <span
-                className="font-serif-italic text-[46px] leading-none text-[var(--taupe-light)] select-none block"
+          {/* Center Column (~50%): Geometric Quote Icon + Sans/Italic Quote + Avatar Switcher */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-9">
+            <div className="space-y-6">
+              {/* Crisp Thin-Stroke Geometric Double-Quote SVG (Exact Avenelle Motif) */}
+              <svg
+                width="34"
+                height="24"
+                viewBox="0 0 34 24"
+                fill="none"
                 aria-hidden="true"
+                className="text-[var(--taupe)]"
               >
-                “
-              </span>
+                <path
+                  d="M1 12V2H13V13C13 18.5 9.5 21.5 4 22.5M20 12V2H32V13C32 18.5 28.5 21.5 23 22.5"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                />
+              </svg>
+
               <h3 className="text-[28px] sm:text-[38px] lg:text-[44px] font-normal leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
-                {current.headline}
+                {current.headlineLead}{" "}
+                <span className="font-serif-italic">{current.headlineItalic}</span>
               </h3>
               <p className="text-[15px] sm:text-[16px] leading-[1.7] text-[var(--taupe)] max-w-[540px]">
                 {current.body}
@@ -50,14 +61,24 @@ export function GuestWords() {
             </div>
 
             <div className="pt-6 border-t border-[var(--line-dark)] flex flex-wrap items-center justify-between gap-6">
-              <div>
-                <p className="text-[15px] text-[var(--ink)]">— {current.author}</p>
-                <p className="type-caps text-[var(--taupe)] mt-0.5">{current.city}</p>
+              <div className="flex items-center gap-3.5">
+                <div className="h-12 w-12 rounded-full overflow-hidden border border-[var(--line-dark)] bg-[var(--sand)] shrink-0">
+                  <img
+                    src={current.avatar}
+                    alt={current.author}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <p className="text-[15px] text-[var(--ink)]">— {current.author}</p>
+                  <p className="type-caps text-[var(--taupe)] mt-0.5">{current.city}</p>
+                </div>
               </div>
 
               <div className="flex items-center gap-4">
                 <span className="text-[14px] text-[var(--taupe)]">
-                  <span className="font-serif-italic text-[19px] text-[var(--ink)]">
+                  <span className="font-serif-italic text-[20px] text-[var(--ink)]">
                     {current.num}
                   </span>{" "}
                   / 0{GUEST_REVIEWS.length}
