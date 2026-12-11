@@ -1,0 +1,688 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VERAIA — Quiet Luxury Hilltop Estate (Kandy Highlands, Sri Lanka)
+   100% Verbatim Avenelle Warm Limestone, Travertine Sand & Obsidian System
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Exact Avenelle 9 CSS Custom Tokens (extracted verbatim from .mjs) */
+  --ink: #1b1b1e;
+  --ink-elevated: #26262a;
+  --white: #ffffff;
+  --limestone: #f6f3ef;
+  --sand: #e8e2da;
+  --taupe: #75716c;
+  --taupe-light: #a6a39e;
+  --line-dark: rgba(27, 27, 30, 0.12);
+  --line-light: rgba(255, 255, 255, 0.16);
+
+  /* Self-Hosted Zero-CLS Typography (Inter + Instrument Serif Italic) */
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+
+  /* Verbatim Avenelle Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-link: cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--line-dark);
+  }
+
+  html {
+    background-color: var(--limestone);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--limestone);
+    color: var(--taupe);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    font-weight: 400;
+    font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--limestone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--limestone);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c7c0b7;
+    border-radius: 999px;
+    border: 2px solid var(--limestone);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--taupe);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: -120px;
+    left: 20px;
+    z-index: 9999;
+    padding: 12px 22px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 20px;
+  }
+
+  /* Container (Exact Avenelle 1376px inner max with ordered responsive gutters) */
+  .container-veraia {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-veraia {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-veraia {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+
+  /* ==========================================================================
+     EXACT AVENELLE EDITORIAL TYPOGRAPHY (Inter Display + Instrument Serif Italic)
+     ========================================================================== */
+  .font-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .type-wordmark-hero {
+    font-family: var(--font-sans);
+    font-size: clamp(64px, 12.5vw, 184px);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+  }
+
+  .type-h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(38px, 5.2vw, 76px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .type-h2 {
+    font-family: var(--font-sans);
+    font-size: clamp(32px, 3.8vw, 56px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .type-h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .type-h4 {
+    font-family: var(--font-sans);
+    font-size: clamp(19px, 1.5vw, 23px);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .type-lead {
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 400;
+    line-height: 1.58;
+    letter-spacing: -0.01em;
+    color: var(--taupe);
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--taupe);
+  }
+
+  .type-caps {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ==========================================================================
+     EXACT AVENELLE FLOATING FROSTED GLASS NAV PILLS (blur 14px, 0.3s hover)
+     ========================================================================== */
+  .veraia-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(20, 20, 22, 0.26);
+    backdrop-filter: blur(14px);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+    white-space: nowrap;
+    transition:
+      background-color 0.3s var(--ease-editorial),
+      color 0.25s var(--ease-link),
+      border-color 0.3s var(--ease-editorial);
+  }
+
+  .veraia-nav-pill:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.36);
+  }
+
+  .veraia-nav-pill[data-active="true"] {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.44);
+  }
+
+  /* Light-surface nav adaptation on Privacy/Terms or scrolled pill bar */
+  .veraia-nav-pill--solid {
+    border: 1px solid rgba(27, 27, 30, 0.12);
+    background-color: rgba(246, 243, 239, 0.86);
+    backdrop-filter: blur(14px);
+    color: var(--ink);
+  }
+
+  .veraia-nav-pill--solid:hover,
+  .veraia-nav-pill--solid[data-active="true"] {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  /* ==========================================================================
+     EXACT AVENELLE 5 PRIMARY PILL BUTTONS (padding 15px 22px, 0.45s editorial)
+     ========================================================================== */
+  .btn-veraia {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 0.45s var(--ease-editorial),
+      color 0.45s var(--ease-editorial),
+      border-color 0.45s var(--ease-editorial);
+  }
+
+  .btn-veraia-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    transition: transform 0.35s var(--ease-editorial);
+  }
+
+  .btn-veraia:hover .btn-veraia-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Variant 1: Dark (#1b1b1e -> hover #26262a) */
+  .btn-veraia--dark {
+    background-color: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--ink);
+  }
+  .btn-veraia--dark:hover {
+    background-color: var(--ink-elevated);
+    border-color: var(--ink-elevated);
+  }
+
+  /* Variant 2: Light (#ffffff -> hover #e8e2da travertine sand) */
+  .btn-veraia--light {
+    background-color: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--white);
+  }
+  .btn-veraia--light:hover {
+    background-color: var(--sand);
+    border-color: var(--sand);
+  }
+
+  /* Variant 3: Outline Dark (transparent + rgba(27,27,30,0.28) -> hover #1b1b1e fill) */
+  .btn-veraia--outline-dark {
+    background-color: rgba(27, 27, 30, 0);
+    color: var(--ink);
+    border: 1px solid rgba(27, 27, 30, 0.28);
+  }
+  .btn-veraia--outline-dark:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  /* Variant 4: Outline Light (transparent + rgba(255,255,255,0.4) -> hover #fff fill) */
+  .btn-veraia--outline-light {
+    background-color: rgba(255, 255, 255, 0);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .btn-veraia--outline-light:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--ink);
+  }
+
+  /* Variant 5: Glass (blur 14px + rgba(20,20,22,0.28) -> hover rgba(255,255,255,0.96) + #1b1b1e) */
+  .btn-veraia--glass {
+    background-color: rgba(20, 20, 22, 0.28);
+    backdrop-filter: blur(14px);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .btn-veraia--glass:hover {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: var(--white);
+    color: var(--ink);
+  }
+
+  /* ==========================================================================
+     EXACT AVENELLE ARROW LINK (bbKvJuWv_ — 0.35s opacity 0.55/0.6 + arrow 45deg)
+     ========================================================================== */
+  .veraia-arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: opacity 0.35s var(--ease-editorial);
+  }
+
+  .veraia-arrow-link--dark {
+    color: var(--ink);
+  }
+  .veraia-arrow-link--dark:hover {
+    opacity: 0.55;
+  }
+
+  .veraia-arrow-link--light {
+    color: var(--white);
+  }
+  .veraia-arrow-link--light:hover {
+    opacity: 0.6;
+  }
+
+  .veraia-arrow-link-icon {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.35s var(--ease-editorial);
+  }
+
+  .veraia-arrow-link:hover .veraia-arrow-link-icon {
+    transform: rotate(45deg);
+  }
+
+  /* ==========================================================================
+     EXACT AVENELLE ARROW PILL SWITCHER (50x28px, 0.4s hover invert)
+     ========================================================================== */
+  .veraia-pager-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 28px;
+    border-radius: 100px;
+    border: 1px solid rgba(27, 27, 30, 0.24);
+    background-color: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background-color 0.4s var(--ease-editorial),
+      color 0.4s var(--ease-editorial),
+      border-color 0.4s var(--ease-editorial);
+  }
+
+  .veraia-pager-btn:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  /* ==========================================================================
+     EXACT AVENELLE IMAGE SCALE HOVERS (0.7s editorial ease — 1.04 / 1.05 / 1.06)
+     ========================================================================== */
+  .veraia-zoom-104 {
+    transition: transform 0.7s var(--ease-editorial);
+  }
+  .group:hover .veraia-zoom-104 {
+    transform: scale(1.04);
+  }
+
+  .veraia-zoom-105 {
+    transition: transform 0.7s var(--ease-editorial);
+  }
+  .group:hover .veraia-zoom-105 {
+    transform: scale(1.05);
+  }
+
+  .veraia-zoom-106 {
+    transition: transform 0.7s var(--ease-editorial);
+  }
+  .group:hover .veraia-zoom-106 {
+    transform: scale(1.06);
+  }
+
+  .veraia-journal-title {
+    color: var(--ink);
+    transition: color 0.45s var(--ease-editorial);
+  }
+  .group:hover .veraia-journal-title {
+    color: var(--taupe);
+  }
+
+  /* Footer Social Icon Circles (whileHover: Cr -> rgba(255,255,255,0.12) in 0.3s) */
+  .veraia-social-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--line-light);
+    color: var(--white);
+    background-color: transparent;
+    transition: background-color 0.3s var(--ease-editorial);
+  }
+  .veraia-social-circle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .veraia-footer-link {
+    color: var(--taupe-light);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: color 0.25s var(--ease-link);
+  }
+  .veraia-footer-link:hover,
+  .veraia-footer-link[data-active="true"] {
+    color: var(--white);
+  }
+
+  /* ==========================================================================
+     ROTATING ESTATE SEAL (Verbatim Seal.M73cDSXo.mjs — 22s linear infinite)
+     ========================================================================== */
+  @keyframes veraiaSealSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .veraia-seal-spin {
+    animation: veraiaSealSpin 22s linear infinite;
+  }
+
+  @keyframes veraiaMarquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .veraia-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: veraiaMarquee 36s linear infinite;
+  }
+
+  /* ==========================================================================
+     CONTEMPLATIVE 1000MS SCROLL & LCP-SAFE HERO REVEALS ([0.22,1,0.36,1])
+     ========================================================================== */
+  .reveal-block {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 30px), 0);
+    transition:
+      opacity 1s var(--ease-editorial),
+      transform 1s var(--ease-editorial);
+  }
+
+  .reveal-block.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-block.is-visible:hover,
+  .reveal-block.is-visible > *:hover {
+    transition-delay: 0s !important;
+  }
+
+  @keyframes veraiaHeroRise {
+    from {
+      opacity: 0.01;
+      transform: translate3d(0, var(--reveal-y, 24px), 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .reveal-immediate {
+    animation: veraiaHeroRise 1s var(--ease-editorial) both;
+  }
+
+  /* Exact Avenelle FAQ Accordion (CWcBnhi16 — 0.5s editorial ease, strict a11y isolation) */
+  .veraia-faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.5s var(--ease-editorial),
+      opacity 0.35s ease,
+      visibility 0s linear 0.5s;
+  }
+
+  .veraia-faq-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.5s var(--ease-editorial),
+      opacity 0.35s ease,
+      visibility 0s linear 0s;
+  }
+
+  .veraia-faq-inner {
+    overflow: hidden;
+  }
+
+  /* Mobile Full-Screen Dark Editorial Drawer */
+  .veraia-mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: var(--ink);
+    color: var(--white);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.4s var(--ease-editorial),
+      visibility 0s linear 0.4s;
+  }
+
+  .veraia-mobile-menu[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.4s var(--ease-editorial),
+      visibility 0s linear 0s;
+  }
+
+  /* Editorial Limestone Form Fields */
+  .field-veraia {
+    width: 100%;
+    height: 50px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(27, 27, 30, 0.16);
+    background-color: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    transition: border-color 0.25s var(--ease-link);
+  }
+
+  .field-veraia::placeholder {
+    color: var(--taupe-light);
+  }
+
+  .field-veraia:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+
+  textarea.field-veraia {
+    height: auto;
+    min-height: 132px;
+    padding: 14px 18px;
+    resize: vertical;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block,
+  .reveal-immediate {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .veraia-seal-spin,
+  .veraia-marquee-track {
+    animation: none !important;
+  }
+  .btn-veraia,
+  .btn-veraia-icon,
+  .veraia-nav-pill,
+  .veraia-arrow-link,
+  .veraia-arrow-link-icon,
+  .veraia-pager-btn,
+  .veraia-zoom-104,
+  .veraia-zoom-105,
+  .veraia-zoom-106,
+  .veraia-journal-title,
+  .veraia-social-circle,
+  .veraia-footer-link,
+  .veraia-faq-panel,
+  .veraia-mobile-menu {
+    transition: none !important;
+  }
+}
